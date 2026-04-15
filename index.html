@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethical Hacker | Professional Cybersecurity Services</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Courier New', monospace;
+            background: radial-gradient(circle at 20% 30%, #0a0f1e, #03050b);
+            color: #00ff9d;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating Animated Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(0,255,157,0.05), transparent);
+            animation: floatBG 12s infinite alternate;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        @keyframes floatBG {
+            0% { transform: translate(0%, 0%) scale(1); opacity: 0.3; }
+            50% { transform: translate(5%, 5%) scale(1.2); opacity: 0.6; }
+            100% { transform: translate(-5%, -5%) scale(1.5); opacity: 0.3; }
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Smooth Fade-In Animation for all sections */
+        .section {
+            background: rgba(10, 20, 25, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(0, 255, 157, 0.3);
+            transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            animation: smoothFadeIn 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes smoothFadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* VIP Hover Effects: 3D Scale + Neon Glow + Shadow */
+        .section:hover {
+            transform: scale(1.02) translateY(-8px) rotateX(2deg);
+            box-shadow: 0 0 40px #00ff9d, 0 0 80px rgba(0, 255, 157, 0.4), inset 0 0 20px rgba(0,255,157,0.2);
+            border-color: #00ff9d;
+            transition: all 0.4s ease;
+        }
+
+        /* Neon Glow Effect on Headers */
+        h1 {
+            font-size: 3.5rem;
+            text-align: center;
+            background: linear-gradient(135deg, #00ff9d, #00ffea);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: neonPulse 2s infinite alternate;
+            letter-spacing: 2px;
+        }
+
+        @keyframes neonPulse {
+            0% { text-shadow: 0 0 5px #00ff9d, 0 0 10px #00ff9d; }
+            100% { text-shadow: 0 0 25px #00ff9d, 0 0 50px #00ff9d, 0 0 75px #00ff9d; }
+        }
+
+        h2 {
+            font-size: 2rem;
+            border-left: 6px solid #00ff9d;
+            padding-left: 1.2rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 8px #00ff9d;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            margin: 1rem 0;
+            color: #fff;
+        }
+
+        /* Service Cards with Detailed Info */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .service-card {
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 24px;
+            padding: 1.8rem;
+            border: 1px solid #00ff9d;
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 0 0 35px #00ff9d, 0 0 60px rgba(0,255,157,0.3);
+            background: rgba(0, 255, 157, 0.1);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-title {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #00ff9d;
+            margin-bottom: 0.8rem;
+        }
+
+        .service-desc {
+            color: #ccc;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .service-details {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .service-details li {
+            padding: 0.4rem 0;
+            border-bottom: 1px dashed #00ff9d55;
+            font-size: 0.9rem;
+        }
+
+        /* Contact & Formspree */
+        .contact-info {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem;
+            background: rgba(0,0,0,0.5);
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            transform: translateX(12px);
+            background: #00ff9d22;
+            box-shadow: 0 0 15px #00ff9d;
+        }
+
+        form input, form textarea {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            background: #0a0f1e;
+            border: 2px solid #00ff9d;
+            border-radius: 16px;
+            color: #00ff9d;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        form input:focus, form textarea:focus {
+            outline: none;
+            box-shadow: 0 0 25px #00ff9d;
+            transform: scale(1.01);
+            border-color: #fff;
+        }
+
+        button {
+            background: linear-gradient(135deg, #00ff9d, #00cc77);
+            color: #000;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.07);
+            box-shadow: 0 0 35px #00ff9d;
+            background: linear-gradient(135deg, #00ffb3, #00ff9d);
+        }
+
+        /* Social VIP Buttons */
+        .social-links {
+            display: flex;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            padding: 1rem 2rem;
+            background: rgba(0,0,0,0.7);
+            border: 2px solid #00ff9d;
+            border-radius: 60px;
+            color: #00ff9d;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.4s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .social-btn:hover {
+            transform: scale(1.12) rotate(2deg);
+            box-shadow: 0 0 35px #00ff9d;
+        }
+
+        .ig:hover { background: #e4405f; border-color: #e4405f; color: white; }
+        .tt:hover { background: #000; border-color: white; color: white; }
+        .fb:hover { background: #1877f2; border-color: #1877f2; color: white; }
+
+        /* Floating WhatsApp Button with Bounce */
+        .whatsapp-chat {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            animation: bounce 1.5s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-18px); }
+        }
+
+        .whatsapp-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #25D366;
+            padding: 14px 28px;
+            border-radius: 60px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 0 25px #25D366;
+            transition: all 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.12);
+            box-shadow: 0 0 50px #25D366;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid #00ff9d33;
+            margin-top: 2rem;
+        }
+
+        .disclaimer {
+            background: #ff000022;
+            border-left: 5px solid #ff4444;
+            padding: 1rem;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        @media (max-width: 700px) {
+            .container { padding: 1rem; }
+            h1 { font-size: 2rem; }
+            .service-card { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header style="text-align: center; margin-bottom: 2rem;">
+        <h1>⚡ ETHICAL HACKING SERVICES ⚡</h1>
+        <p style="font-size: 1.3rem; margin-top: 0.5rem;">Professional Cybersecurity | Penetration Testing | Security Consulting</p>
+        <div class="disclaimer" style="margin-top: 1.5rem;">
+            ⚠️ EDUCATIONAL & ETHICAL PURPOSE ONLY — All services are legal and require written authorization.
+        </div>
+    </header>
+
+    <!-- ========== SERVICES SECTION WITH DETAILS ========== -->
+    <div class="section">
+        <h2>🛡️ Our Premium Services (Detailed)</h2>
+        <div class="services-grid">
+            
+            <!-- Service 1 -->
+            <div class="service-card">
+                <div class="service-icon">🔍</div>
+                <div class="service-title">Web App Penetration Testing</div>
+                <div class="service-desc">Complete security assessment of web applications to find vulnerabilities before hackers do.</div>
+                <ul class="service-details">
+                    <li>✅ SQL Injection Testing</li>
+                    <li>✅ XSS (Cross-Site Scripting)</li>
+                    <li>✅ CSRF, SSRF, IDOR</li>
+                    <li>✅ Authentication Bypass</li>
+                    <li>✅ OWASP Top 10 Compliance</li>
+                </ul>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="service-card">
+                <div class="service-icon">🌐</div>
+                <div class="service-title">Network Security Audit</div>
+                <div class="service-desc">Deep analysis of network infrastructure, firewalls, routers, and internal systems.</div>
+                <ul class="service-details">
+                    <li>✅ Port Scanning & Service Enumeration</li>
+                    <li>✅ Firewall Rule Testing</li>
+                    <li>✅ VPN & SSH Security</li>
+                    <li>✅ MITM Vulnerability Check</li>
+                    <li>✅ Wireless Network Security (WiFi Pentest)</li>
+                </ul>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="service-card">
+                <div class="service-icon">📱</div>
+                <div class="service-title">Mobile App Security (Android/iOS)</div>
+                <div class="service-desc">Identify security flaws in mobile applications, data storage, and API interactions.</div>
+                <ul class="service-details">
+                    <li>✅ Reverse Engineering Protection</li>
+                    <li>✅ Insecure Data Storage</li>
+                    <li>✅ API Security Testing</li>
+                    <li>✅ Root/Jailbreak Detection</li>
+                    <li>✅ SSL Pinning Bypass Tests</li>
+                </ul>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="service-card">
+                <div class="service-icon">💻</div>
+                <div class="service-title">Social Engineering Assessment</div>
+                <div class="service-desc">Test human security through phishing simulations and awareness training.</div>
+                <ul class="service-details">
+                    <li>✅ Phishing Campaigns</li>
+                    <li>✅ Vishing (Voice Calls)</li>
+                    <li>✅ Pretexting Simulations</li>
+                    <li>✅ Security Awareness Training</li>
+                    <li>✅ Reporting & Fixes</li>
+                </ul>
+            </div>
+
+            <!-- Service 5 -->
+            <div class="service-card">
+                <div class="service-icon">☁️</div>
+                <div class="service-title">Cloud Security (AWS/Azure/GCP)</div>
+                <div class="service-desc">Secure your cloud infrastructure, IAM roles, buckets, and serverless functions.</div>
+                <ul class="service-details">
+                    <li>✅ S3 Bucket Permissions</li>
+                    <li>✅ IAM Role Misconfigurations</li>
+                    <li>✅ Lambda Security</li>
+                    <li>✅ Cloud Trail Analysis</li>
+                    <li>✅ Compliance Checks</li>
+                </ul>
+            </div>
+
+            <!-- Service 6 -->
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <div class="service-title">Vulnerability Assessment & Reporting</div>
+                <div class="service-desc">Full vulnerability scan with detailed reports and remediation steps.</div>
+                <ul class="service-details">
+                    <li>✅ Automated + Manual Scanning</li>
+                    <li>✅ CVSS Scoring</li>
+                    <li>✅ Risk Prioritization</li>
+                    <li>✅ Executive & Technical Reports</li>
+                    <li>✅ Remediation Guidance</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== CONTACT SECTION WITH FORMSPREE ========== -->
+    <div class="section">
+        <h2>📞 Contact & Get Quote</h2>
+        <div class="contact-info">
+            <div class="contact-item"><strong>📧 Email:</strong> <span>raisahab2773@gmail.com</span></div>
+            <div class="contact-item"><strong>📱 Phone/WhatsApp:</strong> <span>+92 327 4916727</span></div>
+            <div class="contact-item"><strong>📍 Location:</strong> <span>Worldwide (Remote Services)</span></div>
+        </div>
+
+        <h3>✉️ Send Message via Formspree</h3>
+        <form action="https://formspree.io/f/mpqyavpe" method="POST">
+            <input type="text" name="name" placeholder="Full Name" required>
+            <input type="email" name="email" placeholder="Email Address" required>
+            <input type="text" name="service" placeholder="Which service you need?">
+            <textarea name="message" placeholder="Describe your requirement..." rows="5" required></textarea>
+            <button type="submit">🚀 Send Request (VIP Response)</button>
+        </form>
+        <p style="font-size: 0.85rem; margin-top: 12px;">🔁 Replace <code>YOUR_FORM_ID</code> with your actual Formspree ID (Get free from <a href="https://formspree.io" target="_blank" style="color:#00ff9d;">formspree.io</a>)</p>
+    </div>
+
+    <!-- ========== SOCIAL MEDIA ========== -->
+    <div class="section">
+        <h2>🔗 Follow for Cybersecurity Tips</h2>
+        <div class="social-links">
+            <a href="https://www.instagram.com/raibasitbasit355/" class="social-btn ig">📸 Instagram</a>
+            <a href="https://www.tiktok.com/@raiking7829" class="social-btn tt">🎵 TikTok</a>
+            <a href="https://www.facebook.com/raibasitbasit355/" class="social-btn fb">📘 Facebook</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 Ethical Hacking Services | Education & Authorized Testing Only</p>
+        <p style="font-size: 0.8rem;">⚠️ Never attack without permission — Stay ethical, stay legal.</p>
+    </footer>
+</div>
+
+<!-- Floating WhatsApp Chat with Bounce Animation -->
+<div class="whatsapp-chat">
+    <a href="https://wa.me/923274916727?text=Hello%20I%20need%20ethical%20hacking%20services" target="_blank" class="whatsapp-btn">
+        💬 Chat on WhatsApp
+    </a>
+</div>
+
+<script>
+    // Smooth scroll + delay animations for each section
+    document.querySelectorAll('.section').forEach((el, idx) => {
+        el.style.animationDelay = `${idx * 0.1}s`;
+    });
+
+    console.log("%c🔥 Ethical Hacking Website Loaded — For Educational Use Only", "color: #00ff9d; font-size: 18px");
+</script>
+</body>
+</html>
